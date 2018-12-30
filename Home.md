@@ -64,11 +64,25 @@
 # --- Libraries ---  
 **Static Lib**: locked at compile time (_part of the bin_) and do not change -> **+execution speed time.**  
 **Dynamic Lib**: loaded at run time  (_**DLL** in win_), **can be modified with recompiling** the bin using them.  
+# --- SHELL --- #
+**SHELL** : is a command line interpreter **CLI**, which provides a command line user interface fo **UNIX-like OS**, it is both an **interactive command language** and a **scripting language**.  
+**Shell types** :   
+* **Bourne shell** : **`$`** is the default prompt, sub categories (_Bourne shell **`/bin/sh`** (**`sh`**), Korn shell (**`ksh`**), Bourne again shell(**`bash`**), POSIX shell (**`sh`**)_), immediate execution but slow .  
+* **C shell** : **`%`** is the default prompt, a bit slower to start execution, but fast execution.
+
+**BASH** : command processor that combines the features of **CSH**, **KSH** and **SH**.  
+**Interactive Shell vs Non-Interactive Shell** :  
+* **Interactive Shell** : user interact with shell(_typical bash prompt_), execution of **`/etc/profile`** and **`/etc/bashrc`**.  
+* **Non-Interactive Shel** : user can not interact with the shell (_**script**, or **remote command** like **`ssh`**_), execution of **`/etc/bashrc`** only.  
+
 # --- Users and groups --- #  
 **UID** : User ID.  
 **GID** : Group ID.  
 **Users conf file** : **`/etc/passwd`**  
 **Groups conf file** : **`/etc/group`** , default groupe is called **primary group**.  
+**`/etc/profile`** : set system wide environmental variables on users shells (_initial **PATH**, **umask** or **PS1**_) and startup programs for login setup, also execute all scripts inside **`/etc/profile.d/*.sh`** (_system wide version **`.bash_profile`**_).  
+**`/etc/bashrc`** : system wide functions and aliases (_system wide version **`.bashrc`**_).  
+**In UBUNTU** : **`/etc/profile`**  calls **`/etc/bashrc`** directly.  
 **Creation of user** :  
 **`useradd obistami`**
 1. creation of home directory : `/home/obistami`
