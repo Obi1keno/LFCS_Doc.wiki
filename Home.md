@@ -64,6 +64,24 @@
 # --- Libraries ---  
 **Static Lib**: locked at compile time (_part of the bin_) and do not change -> **+execution speed time.**  
 **Dynamic Lib**: loaded at run time  (_**DLL** in win_), **can be modified with recompiling** the bin using them.  
+# --- Users and groups --- #  
+**UID** : User ID.  
+**GID** : Group ID.  
+**Users conf file** : **`/etc/passwd`**  
+**Groups conf file** : **`/etc/group`** , default groupe is called **primary group**.  
+**Creation of user** :  
+**`useradd obistami`**
+1. creation of home directory : `/home/obistami`
+1. copy of basic files from `/etc/skel` to : `/home/obistami`
+1. add entry to **`/etc/passwd`** : `obistami:x:1000:1000::/home/obistami:/bin/bash`  
+
+**first login** : Reading of **`/etc/profile`**, then following file search if existed (in order):  
+1. **`~/.bash_profile`**  
+1. **`~/.bash_login`**  
+1. **`~/.profile`**  
+
+**Creating a new shell terminal** : do not perform a full system first login, only **`~/.bashrc`** (_included in **`~/.bash_profile`** in Ubuntu, OpenSuSe and CentOS_)
+
 # --- Processes ---  
 **`[kworker/0:0H]`** : **[]** Kernel process.  
 **`init` or `systemd`** : Process N° 1, ancestor of all processes expect the kernel ones.  
