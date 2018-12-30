@@ -54,6 +54,8 @@
 **fs_file** : **mount point** for the filesystem.  
 **fs_vfstyp** : **type of the filesystem** (_list of filesystems : **`cat /proc/filesystems`**_).  
 **fs_mtopts** : **mount options** associated with the filesystem (_rw,relatime,...etc., List of options can be found on **`man mount`**_).  
+# --- GZIP XZ BZIP2 ---
+** Which one to use ? ** : If you are interactively compressing files on the fly then you may want to do this quickly with gzip -6 (default compression level) or xz -1, however if you’re configuring log rotation which will run automatically over night during a low resource usage period then it may be acceptable to use more CPU resources with xz -9 to save the greatest amount of space possible. For instance kernel.org compress the Linux kernel with xz, in this case spending extra time to compress the file well once makes sense when it will be downloaded and decompressed thousands of times resulting in bandwidth savings yet still decent decompression speeds.
 # --- NFS ---  
 **NFS(_Network FileSystem_)** : is a shared filesystem through network to stock/store data (_others shared fs : **SAMBA**_).  
 **Example of `/etc/exports`** :  
