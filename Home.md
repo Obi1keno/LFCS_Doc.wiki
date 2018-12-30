@@ -1,5 +1,15 @@
 # --- Boot process ---  
-**Boot process** : Power ON -> BIOS -> Master Boot Record(_MBR_) -> Boot loader(_GRUB_) -> Kernel(_Linux_) -> Intial Ram Disk(_initramfs image_) -> /sbin/init(_Parent process, systemd_) -> shell -> XWindows system.  
+**Boot process** :  
+1. **Power ON**  
+1. **BIOS**  
+1. **Master Boot Record**(_MBR_)  
+1. **Boot loader**(_GRUB_)  
+1. **Kernel**(_Linux_)  
+1. **Intial Ram Disk**(_**initramfs** image_)  
+1. **`/sbin/init`** (_Parent process, **`systemd`**_)  
+1. **shell**  
+1. **XWindows system.**  
+
 # --- Files ---  
 **Linux files** : everything in linux is a file.  
 **Shareable vs Non Shareable** : can or cannot be shared with differents hosts (_Home directory can be shared, Lock files cannot be_).  
@@ -70,69 +80,82 @@
 **Hard real time** : making sure a job is completed within a time window.  
 **Load average** : average of load number for a given time, include (_Proc running on CPU, runnable in queue and sleeping waiting I/O_).  
 **Load average example** : **`0.41, 0.12, 0.08`**  
->                       **0.41** for **last 1 minute 41%** of system utilized.  
->                       **0.12** for **last 5 minutes 12%** of system utilized.  
->                       **0.08** for **last 15 minutes 8%** of system utilized.  
->                       if **quad CPU : 4.00** => **100% of each CPU utilize**d at the last minute.  
+\-\>              **0.41** for **last 1 minute 41%** of system utilized.  
+\-\>              **0.12** for **last 5 minutes 12%** of system utilized.  
+\-\>              **0.08** for **last 15 minutes 8%** of system utilized.  
+\-\>              if **quad CPU : 4.00** => **100% of each CPU utilize**d at the last minute.  
 # --- PS ---  
-BSD : ps aux - vsz : process virtual memory in kb, rss : resident set size (_non-swapped physical memory a task is usingin kb_), stat : state of process (_S:leeping, R:unning_), < : High priority, N : Low priority, L : page locked in memory, s : session leader, l : multithreaded, + : forground process group.  
+**BSD** : **`$ ps aux`** : **`vsz`** : process virtual memory in **kb**, **`rss`** : resident set size (_non-swapped physical memory a task is usingin kb_), **`stat`** : state of process (_**S**leeping, **R**unning_), **`<`** : High priority, N : Low priority, **`L`** : page locked in memory, **`s`** : session leader, **`l`** : multithreaded, **`+`** : forground process group.  
 # --- TOP ---  
-First line : uptime, users, load average.  
-Second line : Total number of proc, running proce, sleeping, stopped, zombie.  
-Third line : CPU Time dvided by : us(_users_), sy(_kernel_), ni(_niceness - low priority_), id(_idle - low if load average is high_), wa(_waiting for I/O_), hi(_hardware_), st(_vs software_), st(_steal time for virtual machine_).  
-Forth line : physical memory (_RAM_), total, free, used, buff/cache.  
-Fifth line : swapped memory (_swap_), total, free, used, available memory.  
-Process list : PID, User, PR(_priority_), NC(_nice value_), VIRT(_virtual memory_), RES(_physical memory_), SHR(_shared memory_), S(_Status: Running,Sleeping,etc._), %CPU(_CPU usage_), %MEM(_Memory usage_), TIME(_execution time_),COMMAND(_command executed_).  
-m : (_Interactive key_) Memory info.  
-A : (_Interactive key_) sort by ressource consumers (_top cpu user, top ram user, etc._).  
-r : (_Interactive key_) renice a PID.  
-k : kill a process.  
-Shift + m : sort by memory usage.  
+**First line** : uptime, users, load average.  
+**Second line** : Total number of proc, running proce, sleeping, stopped, zombie.  
+**Third line** : CPU Time dvided by : **`us`**(_users_), **`sy`**(_kernel_), **`ni`**(_niceness - low priority_), **`id`**(_idle - low if load average is high_), **`wa`**(_waiting for I/O_), **`hi`**(_hardware_), **`st`**(_vs software_), **`st`**(_steal time for virtual machine_).  
+**forth line** : physical memory (_**RAM**_), **total, free, used, buff/cache.**  
+**Fifth line** : swapped memory (_**SWAP**_), **total, free, used, available memory.**  
+**Process list** : **`PID`**, **`User`**, **`PR`**(_priority_), **`NC`**(_nice value_), **`VIRT`**(_virtual memory_), **`RES`**(_physical memory_), **`SHR`**(_shared memory_), **`S`**(_Status: Running,Sleeping,etc._), **`%CPU`**(_CPU usage_), **`%MEM`**(_Memory usage_), **`TIME`**(_execution time_),**`COMMAND`**(_command executed_).  
+**`m`** : (_Interactive key_) Memory info.  
+**`A`** : (_Interactive key_) sort/**list by ressource consumers** (_top cpu user, top ram user, etc._).  
+**`r`** : (_Interactive key_) renice a **PID**.  
+**`k`** : kill a process.  
+**`Shift + m`** : sort by memory usage.  
 # --- Crontab ---  
-MIN : minutes from 0 to 59.  
-HOUR : hours from 0 to 23.  
-DOM : day of the month from 1 to 31.  
-MON : months from 1 to 12.  
-DOW : Day of the week from 0 to 6 (_0 = sunday_).  
-CMD : command to be executed.  
+**MIN** : minutes from **0 to 59**.  
+**HOUR** : hours from **0 to 23**.  
+**DOM** : day of the month from **1 to 31**.  
+**MON** : months from **1 to 12**.  
+**DOW** : Day of the week from **0 to 6 (_0 = sunday_)**.  
+**CMD** : command to be executed.  
 # --- Execution mode ---  
-execution mode: user mode(_isolated own memory space including root user_) and kernel mode (_system calls full access to cpu & hardwares_).  
-Shell commands: some cmd are built into shell (_do not need load, fork or exec_) like echo, kill, etc.  
+**execution mode**: **user mode**(_isolated own memory space including root user_) and **kernel mode** (_system calls full access to cpu & hardwares_).  
+**Shell commands**: some cmd are **built into shell** (_do not need load, fork or exec_) like **`echo`**, **`kill`**, **`etc`**.  
 # --- Network ---  
-Socket descriptors: same as file descriptors for network socket.  
+**Socket descriptors**: same as file descriptors for network socket.  
 # --- System info ---  
-System core files: if a prog is terminated abnormally a core file with a memory image is created and stored. (_/var/crash, /var/cache/abrt, etc._).  
-System V IPC: Inter Process Communication (_Shared Memory, Semaphores and message queue_).  
+**System core files**: if a prog is **terminated abnormally** a **core file with a memory image** is created and stored. (_in **`/var/crash`**, **`/var/cache/abrt`**, etc._).  
+**System V IPC**: **Inter Process Communication** (_Shared Memory, Semaphores and message queue_).  
 # --- Hard and Soft links ---  
-inode : index node, is a data structure that describes a filesystem object (_file or directory_), storing the attributes (_permission, file owner_) and disk block location of the object.  
-Hard link (_same inode_) : additional name for files only, allowing to access a file from a different directory.  
-Soft link (_different inode_): also called SymLink, is a special file pointing to another file, directory or a remote share like NFS (_shortcut_), deleting the file break the symlink.  
+**inode** : **index node**, is a data structure that describes a filesystem object (_file or directory_), storing the attributes (_permission, file owner_) and disk block location of the object.  
+**Hard link (_same inode_)** : additional name for files only, allowing to access a file from a different directory.  
+**Soft link (_different inode_)**: also **called SymLink**, is a special file pointing to another file, directory or a remote share like NFS (_shortcut_), deleting the file break the symlink.  
 # --- Standard file streams/Descriptors ---  
-stdin : standard input (_0_) , example : keyboard.  
-stdout : standard output (_1_), example : terminal.  
-stderr : standard error (_2_), example : log file.  
+**`stdin`** : standard input (_**0**_) , example : **keyboard**.  
+**`stdout`** : standard output (_**1**_), example : **terminal**.  
+**`stderr`** : standard error (_**2**_), example : **log file**.  
 # ---  Wildcards and matching file names ---  
-? : matchs any signle character.  
-* : matchs a string of characters.  
-[abc] : matchs occurence of "a", "b" or "f".  
-[!abc] : matchs occurence not in "a", "b" or "f".  
+**`?`** : matchs any signle character.  
+**`*`** : matchs a string of characters.  
+**`[abc]`** : matchs occurence of "a", "b" or "f".  
+**`[!abc]`** : matchs occurence not in "a", "b" or "f".  
 # --- Package management ---  
-Type of package: Binary(_files ready for deployement, architecture dependent, compiled for each sys_) , source(_used to generate bin , used for multi architecture_).  
-package management systems: low(_rpm_), high(_yum, dnf, zypper_) for RHEL, Centos | low (_dpkg_), high(_apt-get, apt-cache_).  
+**Type of package**:  
+\- **Binary**(_files ready for deployement, architecture dependent, compiled for each sys_)  
+\- **source**(_used to generate bin , used for multi architecture_).  
+**package management systems**: **low**(_**`rpm`**_), **high**(_**`yum`**, **`dnf`**, **`zypper`**_) for **RHEL**, **Centos**| **low** (_**`dpkg`**_), **high**(_**`apt-get`**, **`apt-cache`**_).  
 # --- RPM : RedHat Package Manager ---  
-rpm naming format: binary : <name>-<version>-<release>.<distros>.<architecture>.rpm eg : sed-4.2.1-10.el6.x86_64.rpm | source <name>-<version>-<release>.<distros>.rpm , eg : sed-4.2.1-10.el6.src.rpm.  
-/var/lib/rpm : dir that holds rpm database files (_berkley db hash files_) overriden by --dbpath.  
-rpmrc : file to specify defautl settings for RPM, overrriden by --rcfile.  
-rpm installation tasks : 1 dependecies check, 2 Conflict Check, 3 exec cmd requiered before install, 4 deals with Conf files, 5 unpack and install files (_w/ permissions, etc._), execute cmd after install, update RPM database.  
-Upgrading kernel : Install new version of Kernel needs reboot, do not use -U when installing or current kernel will be lost and you can't rollback to old kernel. (_use -ivh_).  
+**rpm naming format**:  
+\- **binary** : **`<name>-<version>-<release>.<distros>.<architecture>.rpm`** **eg :** **`sed-4.2.1-10.el6.x86_64.rpm  
+\- **source** : **`<name>-<version>-<release>.<distros>.rpm`** , **eg :** **`sed-4.2.1-10.el6.src.rpm`**  
+**`/var/lib/rpm`** : dir that holds **rpm database files** (_berkley db hash files_) overriden by **`--dbpath`**.  
+**`rpmrc`** : file to specify default settings for RPM, overrriden by **`--rcfile`**.  
+**rpm installation tasks** :  
+1. dependecies check  
+1. Conflict Check  
+1. exec cmd requiered before install  
+1. deals with Conf files  
+1. unpack and install files (_w/ permissions, etc._)  
+1. execute cmd after install  
+1. update RPM database.    
+
+**Upgrading kernel** : Install new version of Kernel needs reboot, do not use **`-U`** when installing or current kernel will be lost and you can't rollback to old kernel. (_use **`-ivh`**_).  
 # --- YUM : Yellow Dog Updater Modified ---  
-Repositroy config files : are kept in /etc/yum.repos.d/ & have a .repo extension.  
-Repository file example :  
-`                        [repo-name]  `
-                        `name=Description of the repos  `
-                        `baseurl=http://somesystem.com/path/torepo  `
-                        `enabled=1  `
-                        `gpgcheck=1 #integrity checking should alwayz be 1  `
-Conf files : if a package has it conf file updated , the old one will be renamed : "conf_file.rpmsave" , if old conf file can still work after update, the new one will be : "conf_file.rpmnew".  
+**Repositroy config files** : are kept in **`/etc/yum.repos.d/`** & have a **`.repo`** extension.  
+**Repository file example** :  
+**`                        [repo-name]  `**
+                        **`name=Description of the repos  `**
+                        **`baseurl=http://somesystem.com/path/torepo  `**
+                        **`enabled=1  `**
+                        **`gpgcheck=1 #integrity checking should alwayz be 1  `**  
+
+**Conf files** : if a package has it conf file updated , the old one will be renamed : **`conf_file.rpmsave`** , if old conf file can still work after update, the new one will be : **`conf_file.rpmnew`**.  
 # --- DNF : Dannified YUM ---  
-dnf : Next generation replacement for yum, it has better memory usage and improve yum iterative dependency resolution.  
+**`dnf`** : Next generation replacement for yum, it has **better memory usage and improve yum iterative dependency** resolution.  
