@@ -29,51 +29,51 @@
 **`/usr`** : _"Secondary Hierarchy"_, not needed for booting, need to reside on different partition than **`/`**.  
 **`/var`** : variable or volatile data that change a lot (_like **logs**_).  
 # --- Partition, filesystem, Mount and umount ---  
-Partition : logical part of the disk. (_Windows : disk1, Linux : /dev/sda1_).  
-FileSystem : method of storing and finding files. (_Windows : NTFS/FAT, Linux : EXT3,EXT4,XFS._).  
-Mounting parameters : For windows, drive letters C:, D:, for Linux mount point /, /usr.  
-Mount points : each FileSystem is mounted on a mount point usualy an empty directory (_on a hard disk partition_), example : /dev/sda -> /dev/sda1(_device node_) => "/boot"(_mount point_), -> /dev/sda2 => "/", -> /dev/sda3 => "/home".  
-Base folder where OS is stored : Windows : C: , Linux : /.  
-UUID: identifier for block devices (_/dev/sdaX_), you can generate one by using "cat /proc/sys/kernel/random/uuid" or using the library libuuid used by "uuidgen".  
-mount output :  
-$ /dev/mapper/centos-root on / type xfs (_rw,relatime,seclabel,attr2,inode64,noquota_)  
-$ proc on /proc type proc (_rw,nosuid,nodev,noexec,relatime_)  
-form of output :  
-$ fs_spec on fs_file type fs_vfstype (_fs_mntopts_)  
-fs_spec : Block device or remote filesystem to be mounted (_device node/location_).  
-fs_file : mount point for the filesystem.  
-fs_vfstyp : type of the filesystem(_list of filesystems : cat /proc/filesystems_).  
-fs_mtopts : mount options associated with the filesystem (_rw,relatime,...etc., List of options can be found on man mount_).  
+**Partition** : logical part of the disk. (_Windows : **`disk1`**, Linux : **`/dev/sda1`**_).  
+**FileSystem** : method of storing and finding files. (_Windows : **NTFS/FAT**, Linux : **EXT3,EXT4,XFS.**_).  
+**Mounting parameters** : For windows, drive letters **`C:`**, **`D:`**, for Linux mount point **`/`**, **`/usr`**.  
+**Mount points** : each FileSystem is mounted on a mount point usualy an empty directory (_on a hard disk partition_), example : **`/dev/sda`** -> **`/dev/sda1`** (_device node_) => **`/boot`** (_mount point_), -> **`/dev/sda2`** => **`/`**, -> **`/dev/sda3`** => **`/home`**.  
+**Base folder where OS is stored** : Windows : **`C`**: , Linux : **`/`**.  
+**UUID**: identifier for block devices (_**`/dev/sdaX`**_), you can generate one by using **`cat /proc/sys/kernel/random/uuid`** or using the library **libuuid* used by **`uuidgen`**.  
+**mount output** :  
+**`$ /dev/mapper/centos-root on / type xfs (rw,relatime,seclabel,attr2,inode64,noquota)`**  
+**`$ proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)`**  
+**form of output** :  
+**`$ fs_spec on fs_file type fs_vfstype (_fs_mntopts_)  `**
+**fs_spec** : **Block device* or remote filesystem to be mounted (_**device node**/location_).  
+**fs_file** : **mount point** for the filesystem.  
+**fs_vfstyp** : **type of the filesystem** (_list of filesystems : **`cat /proc/filesystems`**_).  
+**fs_mtopts** : **mount options** associated with the filesystem (_rw,relatime,...etc., List of options can be found on **`man mount`**_).  
 # --- NFS ---  
-NFS(_Network FileSystem_) : is a shared filesystem through network to stock/store data (_others shared fs : SAMBA_).  
-Example of /etc/exports :  
-/root/sharethis *.omarbistami.com (_rw_)  
-/home/student/project *.classroom.com (_rwe_)  
+**NFS(_Network FileSystem_)** : is a shared filesystem through network to stock/store data (_others shared fs : **SAMBA**_).  
+**Example of `/etc/exports`** :  
+**`/root/sharethis *.omarbistami.com (rw)`**  
+**`/home/student/project *.classroom.com (rwe)`**  
 # --- Libraries ---  
-Static Lib: locked at compile time (_part of the bin_) and do not change -> +execution speed time.  
-Dynamic Lib: loaded at run time  (_DLL in win_), can be modified with recompiling the bin using them.  
+**Static Lib**: locked at compile time (_part of the bin_) and do not change -> **+execution speed time.**  
+**Dynamic Lib**: loaded at run time  (_**DLL** in win_), **can be modified with recompiling** the bin using them.  
 # --- Processes ---  
-[kworker/0:0H] : Kernel process.  
-init or systemd : Process N° 1, ancestor of all processes expect the kernel ones.  
-[kthreadd] : PID=2, adopter process for all zombie child processes.  
-Scheduler : controls processes (_give the rights to run, etc._).  
-Context switch: switch of cpu from one process or thread to another managed by kernel.  
-setuid: s execute bit to execute a bin as an elevated user when needed (_eg : passwrd - to change pw_).  
-Process state: run - sleeping/waiting - stoped - zombie.  
-Kernel processes/threads : created by kernel, 2 types : internal(_ maintenance such as flushing buffers, balancing load, etc_); external(_runs in user space like normal apps_) , example : kthreadd, migration (_moving threads from CPU to another, I/O to disk_).  
-Interactive processes : started by user at CLI or GUI, example : bash, firefox, top.  
-Batch processes : automatic processes that are scheduled, example : crontab, updatedb.  
-Daemons : server process that runs continuously, started by user or during system startup, waits for user or system to call them, example : httpd, sshd.  
-Threads : light weight processes, tasks that run under a main process sharing memory and ressource (_same PID but differents TID : process ID internally_), example : Firefox, gnome.  
-file descriptors: table created and updated when files are opened , contains INT values (_Process table for files opened by procs_).  
-Real time priority : can be assigned to time-sensitive tasks.  
-Hard real time : making sur a job is completed within a time window.  
-Load average : average of load number for a given time, include (_Proc running on CPU, runnable in queue and sleeping waiting I/O_).  
-Load average example : 0.41, 0.12, 0.08  
-                      0.41 for last 1 minute 41% of system utilized.  
-                      0.12 for last 5 minutes 12% of system utilized.  
-                      0.08 for last 15 minutes 8% of system utilized.  
-                      if quad CPU : 4.00 => 100% of each CPU utilized at the last minute.  
+**`[kworker/0:0H]`** : **[]** Kernel process.  
+**`init` or `systemd`** : Process N° 1, ancestor of all processes expect the kernel ones.  
+**`[kthreadd]`** : **PID=2**, adopter process for all **zombie child** processes.  
+**Scheduler** : controls processes (_give the rights to run, etc._).  
+**Context switch**: switch of cpu from one process or thread to another managed by kernel.  
+**`setuid`**: `s` execute bit to execute a bin as an elevated user when needed (_eg : `passwrd` - to change pw_).  
+**Process state**: run - sleeping/waiting - stoped - zombie.  
+**Kernel processes/threads** : created by kernel, 2 types : **internal**(_ maintenance such as flushing buffers, balancing load, etc_); **external**(_runs in user space like normal apps_) , **example : `kthreadd`**, migration (_moving threads from CPU to another, I/O to disk_).  
+**Interactive processes** : started by user at **CLI** or **GUI**, example : **`bash`, `firefox`, `top`.**  
+**Batch processes** : automatic processes that are scheduled, example : **`crontab`, `updatedb`.**  
+**Daemons** : server process that runs continuously, started by user or during system startup, waits for user or system to call them, example : **`httpd`, `sshd`**.  
+**Threads** : light weight processes, tasks that run under a main process sharing memory and ressource (_same **PID** but differents **TID** : process ID internally_), example : **Firefox, gnome**.  
+**file descriptors**: table created and updated when files are opened , contains INT values (_Process table for files opened by procs_).  
+**Real time priority** : can be assigned to time-sensitive tasks.  
+**Hard real time** : making sure a job is completed within a time window.  
+**Load average** : average of load number for a given time, include (_Proc running on CPU, runnable in queue and sleeping waiting I/O_).  
+**Load average example** : **`0.41, 0.12, 0.08`**  
+>                       **0.41** for **last 1 minute 41%** of system utilized.  
+>                       **0.12** for **last 5 minutes 12%** of system utilized.  
+>                       **0.08** for **last 15 minutes 8%** of system utilized.  
+>                       if **quad CPU : 4.00** => **100% of each CPU utilize**d at the last minute.  
 # --- PS ---  
 BSD : ps aux - vsz : process virtual memory in kb, rss : resident set size (_non-swapped physical memory a task is usingin kb_), stat : state of process (_S:leeping, R:unning_), < : High priority, N : Low priority, L : page locked in memory, s : session leader, l : multithreaded, + : forground process group.  
 # --- TOP ---  
