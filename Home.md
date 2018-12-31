@@ -10,10 +10,26 @@
 1. **shell**  
 1. **XWindows system.**  
 
-# --- Files ---  
+# --- Files And Directories ---  
 **Linux files** : everything in linux is a file.  
 **Shareable vs Non Shareable** : can or cannot be shared with differents hosts (_Home directory can be shared, Lock files cannot be_).  
 **Variable vs Static** : Log files are variable, binaries are static files.  
+**File permissions** :  
+* **s** : execute bite (see bellow)
+* **u** : owner of the file.
+* **g** : groups where owner belongs.
+* **o** : other or rest of the world accessing the system.
+* **0** = ---
+* **1** = --x
+* **2** = -w-
+* **3** = -wx
+* **4** = r-
+* **5** = r-x
+* **6** = rw-
+* **7** = rwx  
+
+**`setuid`**: `s` execute bit to execute a bin as an elevated user when needed (_eg : `passwrd` - to change pw_). 
+
 # --- Linux Filesystem Hierarchy Standard : FHS ---  
 **`/bin` -> `/usr/bin`** : common non essential binaries, executable programs and scripts, used by user and sysadmin(_`awk`, `mkdir`, `vi`_).  
 **`/sbin` -> `/usr/sbin `**: essential binaries for booting, restoring, recovering or reparing, used by sysadmin(_`fdisk`, `getty`, `halt`, `ifconfig`, `init`, `mkfs`, `reboot`_).  
@@ -38,6 +54,7 @@
 **`/tmp`** : temporary files.  
 **`/usr`** : _"Secondary Hierarchy"_, not needed for booting, need to reside on different partition than **`/`**.  
 **`/var`** : variable or volatile data that change a lot (_like **logs**_).  
+
 # --- Partition, filesystem, Mount and umount ---  
 **Partition** : logical part of the disk. (_Windows : **`disk1`**, Linux : **`/dev/sda1`**_).  
 **FileSystem** : method of storing and finding files. (_Windows : **NTFS/FAT**, Linux : **EXT3,EXT4,XFS.**_).  
@@ -54,16 +71,20 @@
 **fs_file** : **mount point** for the filesystem.  
 **fs_vfstyp** : **type of the filesystem** (_list of filesystems : **`cat /proc/filesystems`**_).  
 **fs_mtopts** : **mount options** associated with the filesystem (_rw,relatime,...etc., List of options can be found on **`man mount`**_).  
-# --- GZIP XZ BZIP2 ---
-** Which one to use ? ** : If you are interactively compressing files on the fly then you may want to do this quickly with gzip -6 (default compression level) or xz -1, however if you’re configuring log rotation which will run automatically over night during a low resource usage period then it may be acceptable to use more CPU resources with xz -9 to save the greatest amount of space possible. For instance kernel.org compress the Linux kernel with xz, in this case spending extra time to compress the file well once makes sense when it will be downloaded and decompressed thousands of times resulting in bandwidth savings yet still decent decompression speeds.
+
+# --- GZIP XZ BZIP2 ---  
+** Which one to use ? ** : If you are interactively compressing files on the fly then you may want to do this quickly with gzip -6 (default compression level) or xz -1, however if you’re configuring log rotation which will run automatically over night during a low resource usage period then it may be acceptable to use more CPU resources with xz -9 to save the greatest amount of space possible. For instance kernel.org compress the Linux kernel with xz, in this case spending extra time to compress the file well once makes sense when it will be downloaded and decompressed thousands of times resulting in bandwidth savings yet still decent decompression speeds.  
+
 # --- NFS ---  
 **NFS(_Network FileSystem_)** : is a shared filesystem through network to stock/store data (_others shared fs : **SAMBA**_).  
 **Example of `/etc/exports`** :  
 **`/root/sharethis *.omarbistami.com (rw)`**  
 **`/home/student/project *.classroom.com (rwe)`**  
+
 # --- Libraries ---  
 **Static Lib**: locked at compile time (_part of the bin_) and do not change -> **+execution speed time.**  
 **Dynamic Lib**: loaded at run time  (_**DLL** in win_), **can be modified with recompiling** the bin using them.  
+
 # --- SHELL --- #
 **SHELL** : is a command line interpreter **CLI**, which provides a command line user interface fo **UNIX-like OS**, it is both an **interactive command language** and a **scripting language**.  
 **Shell types** :   
@@ -102,7 +123,6 @@
 **`[kthreadd]`** : **PID=2**, adopter process for all **zombie child** processes.  
 **Scheduler** : controls processes (_give the rights to run, etc._).  
 **Context switch**: switch of cpu from one process or thread to another managed by kernel.  
-**`setuid`**: `s` execute bit to execute a bin as an elevated user when needed (_eg : `passwrd` - to change pw_).  
 **Process state**: run - sleeping/waiting - stoped - zombie.  
 **Kernel processes/threads** : created by kernel, 2 types : **internal**(_ maintenance such as flushing buffers, balancing load, etc_); **external**(_runs in user space like normal apps_) , **example : `kthreadd`**, migration (_moving threads from CPU to another, I/O to disk_).  
 **Interactive processes** : started by user at **CLI** or **GUI**, example : **`bash`, `firefox`, `top`.**  
