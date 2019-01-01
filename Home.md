@@ -180,6 +180,22 @@
 **`*`** : matchs a string of characters.  
 **`[abc]`** : matchs occurence of "a", "b" or "f".  
 **`[!abc]`** : matchs occurence not in "a", "b" or "f".  
+# --- Regular expression ---  
+* **`.`** : match any single char.  
+* **`a|z`** : match 'a' OR 'z'.  
+* **`$`** : match end of String.  
+* **`*`** : match preceding item O or N time.  
+
+**Example** : **_"The quick brown fox jumped over the lazy dog"_**
+
+* **`a..`** : **azy** ('a' and two chars).
+* **`b.|j.`** : **br** or **ju** ('b' and one char or 'j' and one char).
+* **`..$`** : **og** (2 char before the end of the line).
+* **`L.*`** : **lazy dog** (from 'L' to the end of the line).
+* **`L.y`** : **lazy** (from 'l' to 'y').
+* **`the.*`** : **The quick brown fox jumped over the lazy dog** (whole sentence).
+
+
 # --- Package management ---  
 **Type of package**:  
 \- **Binary**(_files ready for deployement, architecture dependent, compiled for each sys_)  
@@ -187,8 +203,11 @@
 **package management systems**: **low**(_**`rpm`**_), **high**(_**`yum`**, **`dnf`**, **`zypper`**_) for **RHEL**, **Centos**| **low** (_**`dpkg`**_), **high**(_**`apt-get`**, **`apt-cache`**_).  
 # --- RPM : RedHat Package Manager ---  
 **rpm naming format**:  
-\- **binary** : **`<name>-<version>-<release>.<distros>.<architecture>.rpm`** **eg :** **`sed-4.2.1-10.el6.x86_64.rpm  
-\- **source** : **`<name>-<version>-<release>.<distros>.rpm`** , **eg :** **`sed-4.2.1-10.el6.src.rpm`**  
+1. **binary** : **`<name>-<version>-<release>.<distros>.<architecture>.rpm`**  
+**eg :** **`sed-4.2.1-10.el6.x86_64.rpm`**  
+1. **source** : **`<name>-<version>-<release>.<distros>.rpm`**  
+**eg :** **`sed-4.2.1-10.el6.src.rpm`**  
+
 **`/var/lib/rpm`** : dir that holds **rpm database files** (_berkley db hash files_) overriden by **`--dbpath`**.  
 **`rpmrc`** : file to specify default settings for RPM, overrriden by **`--rcfile`**.  
 **rpm installation tasks** :  
@@ -204,11 +223,11 @@
 # --- YUM : Yellow Dog Updater Modified ---  
 **Repositroy config files** : are kept in **`/etc/yum.repos.d/`** & have a **`.repo`** extension.  
 **Repository file example** :  
-**`                        [repo-name]  `**
-                        **`name=Description of the repos  `**
-                        **`baseurl=http://somesystem.com/path/torepo  `**
-                        **`enabled=1  `**
-                        **`gpgcheck=1 #integrity checking should alwayz be 1  `**  
+                        **`[repo-name]  `**  
+                        **`name=Description of the repos  `**  
+                        **`baseurl=http://somesystem.com/path/torepo  `**  
+                        **`enabled=1  `**  
+                        **`gpgcheck=1 #integrity checking should alwayz be 1  `**    
 
 **Conf files** : if a package has it conf file updated , the old one will be renamed : **`conf_file.rpmsave`** , if old conf file can still work after update, the new one will be : **`conf_file.rpmnew`**.  
 # --- DNF : Dannified YUM ---  
