@@ -232,3 +232,25 @@
 **Conf files** : if a package has it conf file updated , the old one will be renamed : **`conf_file.rpmsave`** , if old conf file can still work after update, the new one will be : **`conf_file.rpmnew`**.  
 # --- DNF : Dannified YUM ---  
 **`dnf`** : Next generation replacement for yum, it has **better memory usage and improve yum iterative dependency** resolution.  
+
+# --- Network ---
+**IP v4** : 
+
+| Octet (1 byte) | Octet 1                 | Octet 2    | Octet 3    | Octet 4 |
+|----------------|-------------------------|------------|------------|---------|
+| Class A        |        Network ID       |   Host ID  |   Host ID  | Host ID |
+| Class B        |        Network ID       | Network ID |   Host ID  | Host ID |
+| Class C        |        Network ID       | Network ID | Network ID | Host ID |
+| Class D        |        Multicast        |            |            |         |
+| Class E        | Reserved for future use |            |            |         |  
+
+**Class A** : **(_1.0.0.0 to 127.255.255.255_)** used in network with large number of host.  
+**Class B** : **(_128.0.0.0 to 191.255.255.255_)** support 65536.  
+**Class C** : **(_192.0.0.0 to 223.255.255.255_)** used for more network but fewer hosts.  
+
+**IP Allocation** : Static IP (manually), Dynamic IP(DHCP).  
+**name resolution** : convert IP to name (**`hostname`**)
+
+
+
+
