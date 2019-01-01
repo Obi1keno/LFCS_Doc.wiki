@@ -249,7 +249,10 @@
 **Class C** : **(_192.0.0.0 to 223.255.255.255_)** used for more network but fewer hosts.  
 
 **IP Allocation** : Static IP (manually), Dynamic IP(DHCP).  
-**name resolution** : convert IP to name (**`hostname`**)
+**Name resolution** : convert IP to name (**`hostname`**).  
+**Network Interface Card** : **(_NIC_)**, process **connection channel** between a **device* and a **network**.
+**Route** : a Network requires connection to many **nodes** **(_routers_)** using **routing tables** containing addresses of each node.  
+**IP Routing protocols** : Enable routers to build a **forwarding table** to correlates final destination.
 
 
 
