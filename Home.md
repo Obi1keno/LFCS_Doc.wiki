@@ -62,7 +62,7 @@
 **Mount points** : each FileSystem is mounted on a mount point usualy an empty directory (_on a hard disk partition_), example : **`/dev/sda`** -> **`/dev/sda1`** (_device node_) => **`/boot`** (_mount point_), -> **`/dev/sda2`** => **`/`**, -> **`/dev/sda3`** => **`/home`**.  
 **Base folder where OS is stored** : Windows : **`C`**: , Linux : **`/`**.  
 **UUID**: identifier for block devices (_**`/dev/sdaX`**_), you can generate one by using **`cat /proc/sys/kernel/random/uuid`** or using the library **libuuid* used by **`uuidgen`**.  
-**mount output** :  
+**`mount` output** :  
 **`$ /dev/mapper/centos-root on / type xfs (rw,relatime,seclabel,attr2,inode64,noquota)`**  
 **`$ proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)`**  
 **form of output** :  
@@ -83,7 +83,7 @@
 
 # --- Libraries ---  
 **Static Lib**: locked at compile time (_part of the bin_) and do not change -> **+execution speed time.**  
-**Dynamic Lib**: loaded at run time  (_**DLL** in win_), **can be modified with recompiling** the bin using them.  
+**Dynamic Lib**: loaded at run time  (_**DLL** in win_), **can be modified without recompiling** the bin using them.  
 
 # --- SHELL --- #
 **SHELL** : is a command line interpreter **CLI**, which provides a command line user interface fo **UNIX-like OS**, it is both an **interactive command language** and a **scripting language**.  
@@ -95,6 +95,13 @@
 **Interactive Shell vs Non-Interactive Shell** :  
 * **Interactive Shell** : user interact with shell(_typical bash prompt_), execution of **`/etc/profile`** and **`/etc/bashrc`**.  
 * **Non-Interactive Shel** : user can not interact with the shell (_**script**, or **remote command** like **`ssh`**_), execution of **`/etc/bashrc`** only.  
+
+# --- COMMAND --- #  
+**command executed**, can be :  
+
+* **Compiled apps** : **`rm`** , **`ls`** , **`df`** , **`vi`** , **`gzip`**.  
+* **Built in bash command** : **`cd`** , **`pwd`** , **`echo`** , **`read`** , **`logout`** , **`printf`** , **`let`** , **`ulimit`**.  
+* **Shell script, or other scripts (such as perl, python)** : **`*.pl`** , **`*.py`**.  
 
 # --- Users and groups --- #  
 **UID** : User ID.  
