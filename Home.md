@@ -103,6 +103,16 @@
 * **Built in bash command** : **`cd`** , **`pwd`** , **`echo`** , **`read`** , **`logout`** , **`printf`** , **`let`** , **`ulimit`**.  
 * **Shell script, or other scripts (such as perl, python)** : **`*.pl`** , **`*.py`**.  
 
+# --- SHELL SCRIPTING --- #  
+
+**shell script parameters** : 
+
+* **`$0`** : script name (**basename**).
+* **`$1`**,**`2`**,**`3`** to **`9`** : parameters entered by user (from 1 to 9). 
+* **`$*`** : all parameters. **_but do not wrap each individual argument in quotes** `script.sh a b c d` => "a b c d".
+* **`$@`** : all parameters. **_wrap each individual argument in quotes_** `script.sh a b c d` => "a" "b" "c" "d".
+* **`$#`** : number of arguments passed in (**count**)
+
 # --- Users and groups --- #  
 **UID** : User ID.  
 **GID** : Group ID.  
