@@ -8,7 +8,20 @@
 1. **Intial Ram Disk**(_**initramfs** image_)  
 1. **`/sbin/init`** (_Parent process, **`systemd`**_)  
 1. **shell**  
-1. **XWindows system.**  
+1. **XWindows system.** 
+
+# --- MAN ---  
+
+| man page | description                                                                                                   |
+|----------|---------------------------------------------------------------------------------------------------------------|
+| **man 1**    | **user programs** manual pages (most user by user).                                                               |
+| **man 2**    | **system calls** (request for kernel to do actions).                                                              |
+| **man 3**    | **program library routines** that are **not direct call to Kernel**.                                                  |
+| **man 4**    | **special files**, **related driver functions** and **networking support** (include devices in **/dev** & **network interfaces**. |
+| **man 5**    | **file format**, the format of many data files, including : include files, program output files and system files. |
+| **man 6**    | **game**, demo and generally **trivial programs**.                                                                    |
+| **man 7**    | **Miscellaneous** manual pages that are **difficult to classify**.                                                    |
+| **man 8**    | **System administration programs** used by the sysadmin for system operation and maintenance.                     |
 
 # --- Files And Directories ---  
 **Linux files** : everything in linux is a file.  
