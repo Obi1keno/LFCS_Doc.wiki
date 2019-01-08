@@ -14,7 +14,7 @@
 
 | man page | description                                                                                                   |
 |----------|---------------------------------------------------------------------------------------------------------------|
-| **man 1**    | **user programs** manual pages (most user by user).                                                               |
+| **man 1**    | **user programs** manual pages (most used by user).                                                               |
 | **man 2**    | **system calls** (request for kernel to do actions).                                                              |
 | **man 3**    | **program library routines** that are **not direct call to Kernel**.                                                  |
 | **man 4**    | **special files**, **related driver functions** and **networking support** (include devices in **/dev** & **network interfaces**. |
@@ -79,7 +79,7 @@
 **`$ /dev/mapper/centos-root on / type xfs (rw,relatime,seclabel,attr2,inode64,noquota)`**  
 **`$ proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)`**  
 **form of output** :  
-**`$ fs_spec on fs_file type fs_vfstype (_fs_mntopts_)  `**
+**`$ fs_spec on fs_file type fs_vfstype (_fs_mntopts_)  `**  
 **fs_spec** : **Block device* or remote filesystem to be mounted (_**device node**/location_).  
 **fs_file** : **mount point** for the filesystem.  
 **fs_vfstyp** : **type of the filesystem** (_list of filesystems : **`cat /proc/filesystems`**_).  
