@@ -5,7 +5,7 @@
 1. **Master Boot Record**(_MBR_)  
 1. **Boot loader**(_GRUB_)  
 1. **Kernel**(_Linux_)  
-1. **Intial Ram Disk**(_**initramfs** image which contains programs and bins for mounting root fs, location devices,providing kernel functionality, check errors, etc. _)  
+1. **Intial Ram Disk**(_**initramfs** image which contains programs and bins for mounting root fs, locating devices,providing kernel functionality, check errors, etc. _)  
 1. **`/sbin/init`** (_Parent process, **`systemd`**_)  
 1. **shell**  
 1. **XWindows system.** 
